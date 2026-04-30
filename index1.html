@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IB Afridi - Tech King 👑</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --bg: #f0f0f0;
+            --text: #1a1a1a;
+            --card: #ffffff;
+            --card-2: #f8f9fa;
+            --border: #ddd;
+        }
+        
+        body.dark-mode {
+            --bg: #121212;
+            --text: #ffffff;
+            --card: #1e1e1e;
+            --card-2: #2a2a2a;
+            --border: #444;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            padding: 80px 15px 80px 15px;
+            transition: all 0.3s;
+        }
+        
+        .container {
+            max-width: 600px;
+            width: 100%;
+            background-color: var(--card);
+            padding: 30px 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: all 0.3s;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            color: #e63946;
+            font-size: 32px;
+            text-shadow: 2px 2px 4px #aaa;
+            margin-bottom: 10px;
+        }
+        h2 {
+            color: var(--text);
+            font-size: 18px;
+            margin-bottom: 25px;
+            opacity: 0.8;
+        }
+        h3 {
+            color: var(--text);
+            margin-top: 25px;
+            margin-bottom: 12px;
+            font-size: 18px;
+        }
+        
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+        .available-dot {
+            font-size: 20px; 
+            color: #25D366; 
+            animation: blink 1s infinite;
+        }
+        .profile-img {
+            width: 140px; 
+            height: 140px; 
+            border-radius: 50%; 
+            border: 3px solid #e63946; 
+            margin: 20px auto;
+            display: block;
+            object-fit: cover;
+        }
+        .motivation {
+            font-size: 20px;
+            font-weight: bold;
+            color: #2a9d8f;
+            margin: 20px 0;
+        }
+        .nav-buttons {
+            margin: 25px 0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+        }
+        .nav-btn {
+            color: white; 
+            padding: 10px 20px; 
+            border: none; 
+            border-radius: 25px; 
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+        .nav-btn:hover {
+            transform: scale(1.05);
+        }
+        .btn-home { background: #666; }
+        .btn-kahani { background: #e91e63; }
+        .btn-kaam { background: #1e3c72; }
+        
+        .social-links {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin: 25px 0;
+        }
+        .btn {
+            font-size: 16px;
+            display: block;
+            padding: 12px 20px;
+            border-radius: 8px;
+            border: 2px solid #000;
+            text-decoration: none;
+            color: black;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        .btn:hover {
+            transform: scale(1.02);
+            cursor: pointer;
+        }
+        .insta { background-color: #E1306C; color: white; border-color: #E1306C; }
+        .whatsapp { background-color: #25D366; color: white; border-color: #25D366; }
+        .tiktok { background-color: #000000; color: white; border-color: #000; }
+        .youtube { background-color: #FF0000; color: white; border-color: #FF0000; }
+        .snapchat { background-color: #FFFC00; color: black; border-color: #FFFC00; }
+        
+        /* --- MODERN SKILLS GRID --- */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin: 15px 0;
+        }
+        .skill-tag {
+            padding: 12px 8px;
+            border-radius: 12px;
+            color: white;
+            text-align: center;
+            transition: all 0.3s;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+        }
+        .skill-tag:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+        }
+        .skill-icon {
+            font-size: 20px;
+            display: block;
+            margin-bottom: 5px;
+        }
+        .skill-name {
+            font-weight: bold;
+            font-size: 14px;
+            display: block;
+            margin-bottom: 3px;
+        }
+        .skill-level {
+            font-size: 10px;
+            opacity: 0.9;
+            background: rgba(0,0,0,0.2);
+            padding: 2px 8px;
+            border-radius: 10px;
+        }
+        
+        .projects {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin: 20px 0;
+        }
+        .project-card {
+            background: var(--card-2);
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            text-align: left;
+        }
+        .project-card h4 {
+            color: #e63946;
+            margin-bottom: 5px;
+            font-size: 16px;
+        }
+        .project-card p {
+            color: var(--text);
+            font-size: 13px;
+            opacity: 0.8;
+        }
+        .story-text {
+            font-size: 16px;
+            line-height: 1.7;
+            color: var(--text);
+            text-align: left;
+            margin-bottom: 12px;
+        }
+        footer {
+            margin-top: 30px; 
+            color: var(--text);
+            font-size: 13px;
+            opacity: 0.7;
+        }
+        .theme-btn {
+            position: fixed;
+            top: 15px;
+            right: 15px;
+            background: #333;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            z-index: 1000;
+        }
+        body.dark-mode .theme-btn {
+            background: #ffd60a;
+            color: black;
+        }
+        .whatsapp-float {
+            position: fixed; 
+            bottom: 15px; 
+            right: 15px; 
+            background: #25D366; 
+            color: white; 
+            width: 55px; 
+            height: 55px; 
+            border-radius: 50%; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            font-size: 28px; 
+            text-decoration: none; 
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3); 
+            z-index: 1000;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        .welcome-popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: linear-gradient(45deg, #e63946, #f77f00);
+            color: white;
+            padding: 25px 30px;
+            border-radius: 15px;
+            font-size: 20px;
+            font-weight: bold;
+            z-index: 9999;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            animation: popIn 0.5s ease-out;
+            display: none;
+        }
+        @keyframes popIn {
+            0% { transform: translate(-50%, -50%) scale(0); }
+            80% { transform: translate(-50%, -50%) scale(1.1); }
+            100% { transform: translate(-50%, -50%) scale(1); }
+        }
+        #home-section { display: block; }
+        #kahani-section, #kaam-section { display: none; }
+        
+        @media (max-width: 480px) {
+            body { padding: 70px 10px 70px 10px; }
+            .container { padding: 25px 15px; }
+            h1 { font-size: 28px; }
+            .nav-btn { padding: 8px 15px; font-size: 13px; }
+            .skills-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+            .skill-tag { padding: 10px 5px; }
+            .skill-icon { font-size: 18px; }
+            .skill-name { font-size: 12px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="welcome-popup" id="welcomePopup">
+        🎉 Welcome to IB Afridi's Portfolio! 🎉
+    </div>
+
+    <button class="theme-btn" onclick="toggleDark()">🌙 Dark Mode</button>
+    
+    <a href="https://wa.me/923332149829?text=Salam%20IB%20Bhai,%20Mujhe%20website%20banwani%20hai" target="_blank" class="whatsapp-float">💬</a>
+    
+    <div class="container">
+        <div class="nav-buttons">
+            <button onclick="showSection('home-section')" class="nav-btn btn-home">Home 🏠</button>
+            <button onclick="showSection('kahani-section')" class="nav-btn btn-kahani">Meri Kahani 🖤</button>
+            <button onclick="showSection('kaam-section')" class="nav-btn btn-kaam">Mera Kaam 💻</button>
+        </div>
+
+        <div id="home-section">
+            <h1>IB Afridi <span class="available-dot">●</span> Available</h1>
+            <h2>Developer | Designer | Cyber Enthusiast</h2>
+            
+            <img src="https://i.ibb.co/mVkj8JHk/IMG-20260423-WA0122.jpg" alt="IB Afridi" class="profile-img">
+            
+            <p class="motivation">One-Sided Lover 🖤</p>
+            
+            <div class="social-links">
+                <a href="https://wa.me/923332149829" target="_blank" class="btn whatsapp">💬 WhatsApp Contact</a>
+                <a href="https://www.instagram.com/ishaqafridi017" target="_blank" class="btn insta">📸 Instagram Profile</a>
+                <a href="https://www.tiktok.com/@ishaqafridi017" target="_blank" class="btn tiktok">🎵 TikTok Profile</a>
+                <a href="https://www.snapchat.com/add/ishaqafridi017" target="_blank" class="btn snapchat">👻 Snapchat Profile</a>
+                <a href="https://www.youtube.com/@ishaqafridi017" target="_blank" class="btn youtube">▶️ YouTube Channel</a>
+            </div>
+
+            <h3>My Skills:</h3>
+            <div class="skills-grid">
+                <div class="skill-tag" style="background: linear-gradient(135deg, #e63946, #f77f00);">
+                    <span class="skill-icon">🌐</span>
+                    <span class="skill-name">HTML</span>
+                    <span class="skill-level">Expert</span>
+                </div>
+                <div class="skill-tag" style="background: linear-gradient(135deg, #2a9d8f, #264653);">
+                    <span class="skill-icon">🎨</span>
+                    <span class="skill-name">CSS</span>
+                    <span class="skill-level">Expert</span>
+                </div>
+                <div class="skill-tag" style="background: linear-gradient(135deg, #f77f00, #fcbf49);">
+                    <span class="skill-icon">⚡</span>
+                    <span class="skill-name">JavaScript</span>
+                    <span class="skill-level">Advanced</span>
+                </div>
+                <div class="skill-tag" style="background: linear-gradient(135deg, #3776ab, #ffd43b);">
+                    <span class="skill-icon">🐍</span>
+                    <span class="skill-name">Python</span>
+                    <span class="skill-level">Intermediate</span>
+                </div>
+                <div class="skill-tag" style="background: linear-gradient(135deg, #00599c, #004482);">
+                    <span class="skill-icon">💻</span>
+                    <span class="skill-name">C++</span>
+                    <span class="skill-level">Intermediate</span>
+                </div>
+                <div class="skill-tag" style="background: linear-gradient(135deg, #ed8b00, #5382a1);">
+                    <span class="skill-icon">☕</span>
+                    <span class="skill-name">Java</span>
+                    <span class="skill-level">Learning</span>
+                </div>
+            </div>
+        </div>
+
+        <div id="kahani-section">
+            <h1 style="margin-bottom: 25px;">Meri Kahani 📖</h1>
+            
+            <div style="background: var(--card-2); padding: 20px; border-radius: 15px; margin-bottom: 15px; border-left: 5px solid #e63946;">
+                <h3 style="color: #e63946; margin-bottom: 12px; text-align: left;">🎯 Mera Shuruwaat</h3>
+                <p class="story-text">Salam! Main IB Afridi hun. Bachpan se hi mera <strong>shauq</strong> tha digital field mein enter hone ka.</p>
+                <p class="story-text">Sirf shauq nahi tha, mera jazba aur junoon bhi tha. 4-5 saal ho gaye hain mujhe digital field mein kaam karte hue.</p>
+            </div>
+
+            <div style="background: var(--card-2); padding: 20px; border-radius: 15px; margin-bottom: 15px; border-left: 5px solid #1976d2;">
+                <h3 style="color: #1976d2; margin-bottom: 12px; text-align: left;">🚀 Mera Safar</h3>
+                <p class="story-text">Alhamdulillah maine 4 saal mein bohat kuch seekha aur us se bohat se logon ki madad bhi ki, baghair kisi charge ke.</p>
+                <p class="story-text">Ab mera maqsad hai seekhna:</p>
+                <div style="text-align: left; margin: 12px 0;">
+                    <span style="background: var(--card); padding: 6px 12px; border-radius: 15px; display: inline-block; margin: 4px; border: 2px solid #1976d2; font-size: 13px;">🔐 Cyber Security</span>
+                    <span style="background: var(--card); padding: 6px 12px; border-radius: 15px; display: inline-block; margin: 4px; border: 2px solid #1976d2; font-size: 13px;">💻 Software Engineering</span>
+                    <span style="background: var(--card); padding: 6px 12px; border-radius: 15px; display: inline-block; margin: 4px; border: 2px solid #1976d2; font-size: 13px;">🤖 Agentic AI</span>
+                    <span style="background: var(--card); padding: 6px 12px; border-radius: 15px; display: inline-block; margin: 4px; border: 2px solid #1976d2; font-size: 13px;">📈 Digital Marketing</span>
+                    <span style="background: var(--card); padding: 6px 12px; border-radius: 15px; display: inline-block; margin: 4px; border: 2px solid #1976d2; font-size: 13px;">🎨 Graphic Designing</span>
+                </div>
+            </div>
+
+            <div style="background: var(--card-2); padding: 20px; border-radius: 15px; margin-bottom: 15px; border-left: 5px solid #2a9d8f;">
+                <h3 style="color: #2a9d8f; margin-bottom: 12px; text-align: left;">🎯 Mera Maqsad</h3>
+                <p class="story-text">Aaj mera khud ka portfolio live hai. Ab mera maqsad hai doosre logon ke liye websites banana aur unka business online lana.</p>
+            </div>
+
+            <div style="background: linear-gradient(45deg, #e63946, #f77f00); padding: 20px; border-radius: 15px; margin-top: 25px;">
+                <p style="font-size: 16px; color: white; font-weight: bold; line-height: 1.7;">
+                    💡 HTML, CSS, Website Development ya Cyber Security mein help chahiye? <br>
+                    Agar aap bhi apna digital safar shuru karna chahte hain, to main aapke saath hun 💻 <br><br>
+                    <span style="font-size: 18px;">Feel Free To Contact! 🤝</span>
+                </p>
+            </div>
+        </div>
+
+        <div id="kaam-section">
+            <h1>My Work 💻</h1>
+            <p style="color: var(--text); margin-bottom: 20px; font-size: 15px; opacity: 0.8;">Jo main bana chuka hun, agla aapka ho sakta hai 🚀</p>
+            <div class="projects">
+                <div class="project-card">
+                    <h4>🌐 Business Website</h4>
+                    <p>Responsive website for local shops with WhatsApp order system integrated.</p>
+                    <a href="BUSINESS-WEBSITE-LINK-YAHAN-DAAL" target="_blank" style="display: inline-block; background: #e63946; color: white; padding: 6px 15px; border-radius: 15px; text-decoration: none; font-size: 13px; margin-top: 8px;">👀 Live Demo</a>
+                </div>
+                <div class="project-card">
+                    <h4>📱 Portfolio Website</h4>
+                    <p>Modern portfolio for photographers with Dark Mode and gallery features.</p>
+                    <a href="#" style="display: inline-block; background: #e63946; color: white; padding: 6px 15px; border-radius: 15px; text-decoration: none; font-size: 13px; margin-top: 8px;">👀 Live Demo</a>
+                </div>
+                <div class="project-card">
+                    <h4>🛒 Landing Page</h4>
+                    <p>High-converting landing page designed for e-commerce products.</p>
+                    <button disabled style="display: inline-block; background: #ccc; color: #666; padding: 6px 15px; border-radius: 15px; border: none; font-size: 13px; margin-top: 8px; cursor: not-allowed;">🔒 Coming Soon</button>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2026 IB Afridi | Tech King 👑</p>
+        </footer>
+    </div>
+
+    <script>
+        window.onload = function() {
+            let popup = document.getElementById('welcomePopup');
+            popup.style.display = 'block';
+            let duration = 3 * 1000;
+            let end = Date.now() + duration;
+            (function frame() {
+                confetti({particleCount: 5, angle: 60, spread: 55, origin: { x: 0 }, colors: ['#e63946', '#f77f00', '#ffd60a', '#2a9d8f']});
+                confetti({particleCount: 5, angle: 120, spread: 55, origin: { x: 1 }, colors: ['#e63946', '#f77f00', '#ffd60a', '#2a9d8f']});
+                if (Date.now() < end) requestAnimationFrame(frame);
+            }());
+            setTimeout(() => { popup.style.display = 'none'; }, 3000);
+        };
+
+        function showSection(sectionId) {
+            document.getElementById('home-section').style.display = 'none';
+            document.getElementById('kahani-section').style.display = 'none';
+            document.getElementById('kaam-section').style.display = 'none';
+            document.getElementById(sectionId).style.display = 'block';
+            window.scrollTo(0, 0);
+        }
+
+        function toggleDark() {
+            document.body.classList.toggle('dark-mode');
+            let btn = document.querySelector('.theme-btn');
+            if(document.body.classList.contains('dark-mode')) {
+                btn.innerHTML = '☀️ Light Mode';
+                localStorage.setItem('theme', 'dark');
+            } else {
+                btn.innerHTML = '🌙 Dark Mode';
+                localStorage.setItem('theme', 'light');
+            }
+        }
+        
+        if (localStorage.getItem('theme') === 'dark') {
+            document.body.classList.add('dark-mode');
+            document.querySelector('.theme-btn').innerHTML = '☀️ Light Mode';
+        }
+    </script>
+</body>
+</html>
